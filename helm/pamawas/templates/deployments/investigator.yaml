@@ -66,6 +66,26 @@ spec:
                 configMapKeyRef:
                   name: {{ include "pamawas.fullname" . }}-config
                   key: LOKI_URL
+            - name: GRAFANA_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "pamawas.fullname" . }}-config
+                  key: GRAFANA_URL
+            - name: GRAFANA_ORG_ID
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "pamawas.fullname" . }}-config
+                  key: GRAFANA_ORG_ID
+            - name: GRAFANA_TIMEOUT_SECONDS
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "pamawas.fullname" . }}-config
+                  key: GRAFANA_TIMEOUT_SECONDS
+            - name: GRAFANA_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "pamawas.fullname" . }}-secrets
+                  key: GRAFANA_API_TOKEN
             - name: MAX_TOOL_CALLS
               valueFrom:
                 configMapKeyRef:

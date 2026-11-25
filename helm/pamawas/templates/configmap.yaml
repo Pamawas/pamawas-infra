@@ -27,6 +27,9 @@ data:
   LLM_MODEL: "{{ .Values.investigator.config.llmModel }}"
   PROMETHEUS_URL: "{{ .Values.investigator.config.prometheusUrl }}"
   LOKI_URL: "{{ .Values.investigator.config.lokiUrl }}"
+  GRAFANA_URL: "{{ .Values.investigator.config.grafanaUrl }}"
+  GRAFANA_ORG_ID: "{{ .Values.investigator.config.grafanaOrgId }}"
+  GRAFANA_TIMEOUT_SECONDS: "{{ .Values.investigator.config.grafanaTimeoutSeconds }}"
   MAX_TOOL_CALLS: "{{ .Values.investigator.config.maxToolCalls }}"
 
   # Reporter reports are generated from scheduler-created requests.

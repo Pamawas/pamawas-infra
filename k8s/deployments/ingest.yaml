@@ -51,11 +51,25 @@ spec:
                 configMapKeyRef:
                   name: pamawas-config
                   key: ENVIRONMENT
+            - name: REPORTER_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: REPORTER_URL
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               valueFrom:
                 configMapKeyRef:
                   name: pamawas-config
                   key: OTEL_EXPORTER_OTLP_ENDPOINT
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-version
+                  key: version.txt
+          volumeMounts:
+            - name: version
+              mountPath: /app/version.txt
+              subPath: version.txt
           livenessProbe:
             httpGet:
               path: /healthz

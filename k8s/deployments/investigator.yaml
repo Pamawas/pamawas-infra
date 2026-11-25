@@ -26,7 +26,7 @@ spec:
       containers:
         - name: pamawas-investigator
           image: ghcr.io/pamawas/pamawas-investigator:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
               name: http
@@ -56,6 +56,21 @@ spec:
                 configMapKeyRef:
                   name: pamawas-config
                   key: LLM_MODEL
+            - name: LLM_BASE_URLS
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: LLM_BASE_URLS
+            - name: LLM_API_KEYS
+              valueFrom:
+                secretKeyRef:
+                  name: pamawas-secrets
+                  key: LLM_API_KEYS
+            - name: LLM_MODELS
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: LLM_MODELS
             - name: PROMETHEUS_URL
               valueFrom:
                 configMapKeyRef:
@@ -86,6 +101,26 @@ spec:
                 configMapKeyRef:
                   name: pamawas-config
                   key: LOKI_MAX_LOG_LINES
+            - name: GRAFANA_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: GRAFANA_URL
+            - name: GRAFANA_ORG_ID
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: GRAFANA_ORG_ID
+            - name: GRAFANA_TIMEOUT_SECONDS
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: GRAFANA_TIMEOUT_SECONDS
+            - name: GRAFANA_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: pamawas-secrets
+                  key: GRAFANA_API_TOKEN
             - name: LOG_LEVEL
               valueFrom:
                 configMapKeyRef:
@@ -106,6 +141,15 @@ spec:
                 secretKeyRef:
                   name: pamawas-secrets
                   key: PAMAWAS_SERVICE_TOKEN
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-version
+                  key: version.txt
+          volumeMounts:
+            - name: version
+              mountPath: /app/version.txt
+              subPath: version.txt
           livenessProbe:
             httpGet:
               path: /healthz
@@ -125,3 +169,7 @@ spec:
             limits:
               cpu: "1000m"
               memory: "1Gi"
+      volumes:
+        - name: version
+          configMap:
+            name: pamawas-version

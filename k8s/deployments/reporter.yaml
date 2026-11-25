@@ -96,6 +96,11 @@ spec:
                 configMapKeyRef:
                   name: pamawas-config
                   key: ENVIRONMENT
+            - name: HIGH_SEVERITY_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-config
+                  key: HIGH_SEVERITY_THRESHOLD
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               valueFrom:
                 configMapKeyRef:
@@ -116,6 +121,15 @@ spec:
                 configMapKeyRef:
                   name: pamawas-config
                   key: REPORT_TEMPLATE
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-version
+                  key: version.txt
+          volumeMounts:
+            - name: version
+              mountPath: /app/version.txt
+              subPath: version.txt
           livenessProbe:
             httpGet:
               path: /healthz

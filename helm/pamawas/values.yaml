@@ -100,6 +100,9 @@ investigator:
     llmModel: "gpt-4o-mini"
     prometheusUrl: "http://prometheus.example.com:9090"
     lokiUrl: "http://loki.example.com:3100"
+    grafanaUrl: "http://grafana.example.com:3000"
+    grafanaOrgId: "1"
+    grafanaTimeoutSeconds: 10
     maxToolCalls: 6
   probes:
     liveness:
@@ -218,6 +221,9 @@ llm:
   baseUrl: "https://api.openai.com/v1"
   apiKey: "REPLACE_ME"
   model: "gpt-4o-mini"
+
+grafana:
+  apiToken: ""
 
 
 # Prometheus ServiceMonitors (requires prometheus-operator CRDs)

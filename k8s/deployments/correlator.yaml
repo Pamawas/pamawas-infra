@@ -71,6 +71,15 @@ spec:
                 configMapKeyRef:
                   name: pamawas-config
                   key: OTEL_EXPORTER_OTLP_ENDPOINT
+            - name: APP_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: pamawas-version
+                  key: version.txt
+          volumeMounts:
+            - name: version
+              mountPath: /app/version.txt
+              subPath: version.txt
           livenessProbe:
             httpGet:
               path: /healthz
@@ -90,3 +99,7 @@ spec:
             limits:
               cpu: "500m"
               memory: "512Mi"
+      volumes:
+        - name: version
+          configMap:
+            name: pamawas-version

@@ -96,6 +96,11 @@ spec:
                 configMapKeyRef:
                   name: {{ include "pamawas.fullname" . }}-config
                   key: ENVIRONMENT
+            - name: HIGH_SEVERITY_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ include "pamawas.fullname" . }}-config
+                  key: HIGH_SEVERITY_THRESHOLD
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               valueFrom:
                 configMapKeyRef:
